@@ -169,3 +169,25 @@ Each ADR documents a decision and its rationale. **Confirmed** means the convers
 **Why:** the original 7 unittest tests (`tests/test_core.py`) apply deletions via `upgrade`/`downgrade` with no flag and must stay green unmodified (AGENTS.md Testing standards). A hard apply-time gate would break them, and the project chose to keep those tests immutable over blocking deletions. `revision` still writes the deletion freely — it is a proposal, not an effect — so the warning is the only safeguard today.
 **Consequences:** deletions are visible (`revision` warns; `plan`/`diff` list `delete`) but not stopped. CI that runs `upgrade head` without review can still wipe configs — the RFC's hard-gate options (`--allow-delete` at generate or apply time) remain open follow-ups, keyed on revising the immutable-test constraint first. No revision-format, checksum, JSON-envelope or exit-code change.
 
+## ADR-032 — Keep one SQLite transaction for `upgrade head`
+
+**Proposed for maintainer acceptance** (RFC #24, 2026-11-29).
+
+Keep whole-path atomicity as the sole behavior of `upgrade head`. A caller choosing head can rely on all pending revisions becoming durable together. After loading and replaying source history, the command starts `BEGIN IMMEDIATE`, verifies ledger IDs and checksums against the source prefix, and compares stored prompts with replay of that prefix. It checks each change's preconditions as it applies the path. Verification, prompt updates, ledger inserts and upgrade events share one local SQLite transaction. A failure before that transaction commits leaves the previous applied prefix intact.
+
+The comparison started at A with B and C pending. It injected a storage failure either at C's event insert or immediately before the underlying SQLite commit after C's writes. Two explicit-target CLI invocations, first to B and then to C, approximated per-revision commits. They exercised the durable boundaries only. Each column gave the same result for both faults.
+
+| After reopening the database | One `upgrade head` | Separate upgrades to B and C |
+|---|---|---|
+| Ledger and upgrade events in order | A | A, B |
+| Stored prompts | Replay through A | Replay through B |
+| Revisions applied out of three, verified by `check` | 1 | 2 |
+| Revisions applied by a successful retry to head | B, C | C |
+
+All four failing invocations exited 5 with JSON error code `storage`. Each retry reached C, and a further retry added no event. Whole-path rollback costs a retry of B, but keeps intermediate configuration from becoming visible as committed state. Per-revision commits save that work while leaving B visible after a failed request for head. Callers can already choose an intermediate commit by requesting B explicitly.
+
+Retain the text output, exit codes and `promptmigrate.output/1` envelope in ADR-024. Legacy `environments.json` adoption occurs **after** the database commits. If adoption fails, the command can report a storage error with the full requested path already durable. Use `check` to verify the applied position before retrying. [CLI specification](CLI_SPEC.md) · [Migration protocol](MIGRATION_PROTOCOL.md)
+
+Defer a per-revision mode pending maintainer acceptance of a separate design. A follow-up would need to specify locking and verification between commits and how text and JSON errors distinguish revisions committed by that invocation from earlier progress, including an adoption failure after the final commit.
+
+Alembic supports a transaction per migration script. Flyway and Atlas default to per-migration transactions and also support grouping pending migrations where the database permits it. These precedents establish both boundaries as viable choices. [Alembic runtime API](https://alembic.sqlalchemy.org/en/latest/api/runtime.html) · [Flyway transaction handling](https://documentation.red-gate.com/flyway/flyway-concepts/migrations/migration-transaction-handling) · [Atlas transaction configuration](https://atlasgo.io/versioned/apply#transaction-configuration)
