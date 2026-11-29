@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Documentation
 - **ADR-030 `rebase`** — design accepted for `promptmigrate rebase` (#15): re-parent an unapplied branch after a Git merge with new ids, written as v1, refusing applied revisions and conflicting prompts; now implemented (was docs only).
+- **ADR-031** — strict transaction semantics: `upgrade` and `downgrade` wrap every pending revision in one `BEGIN IMMEDIATE` SQLite transaction (all revisions or none); results surface as typed `MigrationError`s with exit codes 1/3/4/5 via the `promptmigrate.output/1` envelope; issue #24 resolved.
 - **README** — explain recovery from line-ending drift (#104)
 
 - **Roadmap** — records that `promptmigrate-cli` 0.1.0 is published on PyPI (#55); the documented upgrade policy (#56) remains open
