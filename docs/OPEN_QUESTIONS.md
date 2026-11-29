@@ -10,7 +10,7 @@ These are **questions for review**, not permission to disregard agreed CLI-first
 4. **Source hashing:** continue raw-byte hash for all existing revisions; what precise new canonical-signature format should apply only to later revisions? **Answered:** v0 keeps the raw-byte hash; v1 files use `"v1:" + SHA-256(canonical JSON)` (ADR-026). Signatures remain open.
 5. **Concurrency:** how to atomically generate revision files when two developers/pipelines are on same source head; what happens after Git merges? **Partly answered:** local generation is atomic and serialized by the project lock, and a colliding id is regenerated (PR 10); branches created by Git merges are left to `rebase` (cycle 3).
 6. **Strict transaction semantics:** should `upgrade head` be one transaction for entire path, or one per revision; how to surface results after failure? (#24)
-7. **Local `--env prod`:** warn, rename environment model, or disallow misleading production names until real deployment exists? (#23)
+7. **Local `--env prod`:** warn, rename environment model, or disallow misleading production names until real deployment exists? (#23, [proposed ADR-033](DECISIONS.md#adr-033--clarify-local-sqlite-environment-names-in-cli-help-and-docs))
 8. **Runtime integration MVP bridge:** should the immediate next step after hardening be a simple `export` command and local Python resolver?
 9. **Security guardrails:** what secrets/personal data checks and file size limits are safe without unreasonable false positives?
 10. **Compatibility testing:** how to compare application code and output/tool schemas to a revision before allowing deployment?
