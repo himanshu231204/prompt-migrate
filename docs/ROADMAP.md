@@ -56,6 +56,7 @@
 - [x] Append-only events table (#14, ADR-029): `store/events.py`; `upgrade`, `downgrade` and `restamp` append events in the ledger's transaction; old state DBs are adopted on their first successful mutation; triggers reject `UPDATE`/`DELETE`; fault injection proves an event never exists without its ledger change and vice versa. Baseline: 1011 passed, 22 skipped (Windows 11, Python 3.11.9). A command to read events is follow-up work.
 - [x] `rebase` for unapplied revisions (#15): ADR-030 accepted; implemented. `commands/rebase.py`, fork-tolerant loader in `revisions.py`, CLI registration, tests in `tests/integration/test_rebase.py`, docs in `CLI_SPEC.md` and `MIGRATION_PROTOCOL.md`.
 - [x] Compare whole-path and per-revision commit boundaries for `upgrade head` (#24). ADR-032 is proposed and awaits review.
+- [ ] Clarify the local SQLite scope of named environments (#23). [Proposed ADR-033](DECISIONS.md#adr-033--clarify-local-sqlite-environment-names-in-cli-help-and-docs) awaits maintainer review before the implementation follow-up.
 
 **Exit:** correct, stable local CLI with comprehensive automated evidence and honest documentation.
 
@@ -102,3 +103,5 @@ Phase 1 cycle 2 is under way. Protocol v1 is shipped (ADR-026), so new revisions
 The README now also explains the local v0 line-ending-drift recovery path via `restamp` (#104).
 
 Review proposed ADR-032 for the `upgrade head` transaction boundary (#24) before closing the RFC.
+
+Review proposed ADR-033 for local environment wording (#23). After acceptance, file a follow-up issue for CLI help and documentation.
