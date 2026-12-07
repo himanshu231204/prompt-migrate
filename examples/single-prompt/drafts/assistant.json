@@ -1,0 +1,14 @@
+{
+  "messages": [
+    {
+      "content": "You are the assistant. Answer in one short paragraph, and say when you are unsure.",
+      "role": "system"
+    }
+  ],
+  "model": "provider/model-id",
+  "parameters": {
+    "temperature": 0
+  },
+  "response_schema": null,
+  "tools": []
+}
