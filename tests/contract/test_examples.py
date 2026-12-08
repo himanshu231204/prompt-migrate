@@ -70,7 +70,8 @@ def test_single_prompt_walks_the_minimal_lifecycle(tmp_path):
     position = 0
     for line in expected:
         position = out.index(line, position) + len(line)
-    assert '"temperature": 0' in out  # `get assistant` shows the applied draft
+    assert "say when you are unsure" in out  # `get assistant` shows the example draft, not init's starter
+    assert '"temperature": 0.2' in out  # the example draft is visibly distinct from the starter's 0
     assert "Warning:" not in result.stderr and "Error:" not in result.stderr
     assert after == before
 

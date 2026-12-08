@@ -33,7 +33,8 @@ def walkthrough(project: Path) -> None:
     drafts = project / ".promptmigrate" / "drafts"
 
     pm(project, "init")
-    # Replace the starter draft with this example's single prompt.
+    # Replace the starter draft with this example's prompt: a new system message plus temperature 0.2
+    # instead of the starter's 0, so `diff` shows a visible change and not only reworded text.
     shutil.copyfile(HERE / "drafts" / "assistant.json", drafts / "assistant.json")
     pm(project, "diff")
     pm(project, "revision", "-m", "add the assistant prompt")
@@ -47,6 +48,8 @@ def walkthrough(project: Path) -> None:
 def main(argv: list[str]) -> None:
     if len(argv) > 1:
         project = Path(argv[1])
+        if project.exists():
+            sys.exit(f"Error: {project} already exists; pass a new directory (the walkthrough starts with init).")
         project.mkdir(parents=True)
         walkthrough(project)
     else:

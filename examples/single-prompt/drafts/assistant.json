@@ -7,7 +7,7 @@
   ],
   "model": "provider/model-id",
   "parameters": {
-    "temperature": 0
+    "temperature": 0.2
   },
   "response_schema": null,
   "tools": []
