@@ -44,10 +44,12 @@ def build_parser() -> argparse.ArgumentParser:
     current = sub.add_parser("current", help="Show applied revision in an environment")
     current.add_argument("--env", default="dev")
     up = sub.add_parser("upgrade", help="Upgrade an environment to head or revision")
-    up.add_argument("target", nargs="?", default="head")
+    up.add_argument("target", nargs="?", default="head",
+                     help="head or a 12-hex revision id (default: head). Use downgrade for -1 or base.")
     up.add_argument("--env", default="dev")
     down = sub.add_parser("downgrade", help="Revert environment to -1, base or revision")
-    down.add_argument("target", nargs="?", default="-1")
+    down.add_argument("target", nargs="?", default="-1",
+                       help="-1 for one step, base for all revisions, or a 12-hex revision id (default: -1).")
     down.add_argument("--env", default="dev")
     pln = sub.add_parser("plan", help="Preview upgrade/downgrade to a target without changing anything")
     pln.add_argument("--target", default="head", help="head, -1, base or a revision id (default: head)")
