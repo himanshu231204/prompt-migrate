@@ -34,8 +34,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--output", choices=output.FORMATS, default="text", help="Output format, default: text")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("init", help="Create .promptmigrate/ scaffold")
-    rev = sub.add_parser("revision", help="Generate a migration from draft changes")
-    rev.add_argument("-m", "--message", required=True)
+    rev = sub.add_parser(
+        "revision", help="Generate a migration from draft changes",
+        description="Generate a revision from draft changes. If nothing changed, the command returns exit code 3.",
+    )
+    rev.add_argument("-m", "--message", required=True, help="required non-empty revision message")
     sub.add_parser("history", help="Show source migration revisions")
     sub.add_parser("diff", help="Compare drafts to the latest source revision")
     current = sub.add_parser("current", help="Show applied revision in an environment")

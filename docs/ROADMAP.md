@@ -91,6 +91,7 @@
 - [ ] Contributor guide, examples for several frameworks. (Started early, 2026-11-03: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and PR templates, and a root `SECURITY.md` pointing to GitHub private vulnerability reporting. 2026-11-05: `AGENTS.md` holds every rule for AI coding agents, including updating this file and `CHANGELOG.md` on each commit. 2026-11-15: `AGENTS.md` gained commands, code style and issue/PR rules; every tool-specific agent file now points to it. 2026-11-16: `AGENTS.md` was restructured after large open-source agent files and gained a top summary of the highest-damage rules, a Working style section and an Ask first / Never boundaries list. The backlog is filed as single-task GitHub issues, with one milestone per phase. An advisory Open CodeReview bot comments on PRs and is outside the merge gate. 2026-12-08: `examples/single-prompt/` (#100) walks the core lifecycle through the real CLI, and `tests/contract/test_examples.py` runs it and a draft secret scan on every test run.)
 - [ ] Published PyPI package and documented upgrade migration policy. (2026-11-19: `promptmigrate-cli` 0.1.0 is published on PyPI by the trusted-publishing `release` workflow (#55); the maintainer release guide is `docs/RELEASING.md`. The documented upgrade policy (#56) remains.)
 - [ ] Cross-platform docs and support matrix.
+- [x] Explain the message requirement and unchanged drafts in `revision --help` (#98).
 - [ ] Public comparison and case studies grounded in measured behavior.
 
 ## Deliberate non-goals early
@@ -103,5 +104,7 @@ Phase 1 cycle 2 is under way. Protocol v1 is shipped (ADR-026), so new revisions
 The README now also explains the local v0 line-ending-drift recovery path via `restamp` (#104).
 
 Review proposed ADR-032 for the `upgrade head` transaction boundary (#24) before closing the RFC.
+
+Revision help now covers the required message and the exit code for unchanged drafts (#98).
 
 Review proposed ADR-033 for local environment wording (#23). After acceptance, file a follow-up issue for CLI help and documentation.
