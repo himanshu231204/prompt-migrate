@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **ADR-030 `rebase`** — design accepted for `promptmigrate rebase` (#15): re-parent an unapplied branch after a Git merge with new ids, written as v1, refusing applied revisions and conflicting prompts; now implemented (was docs only).
 - **Revision help** — explain the required non-empty message and exit code 3 for unchanged drafts (#98)
 - **README** — explain recovery from line-ending drift (#104)
+- **Troubleshooting page** — `docs/TROUBLESHOOTING.md` lists the common causes of exit codes 1, 3, 4 and 5 with a recovery command for each (#103)
 
 - **Roadmap** — records that `promptmigrate-cli` 0.1.0 is published on PyPI (#55); the documented upgrade policy (#56) remains open
 - **README badge and install** — adds a PyPI version badge, a quick `pip install promptmigrate-cli` line near the top, and a CI example that installs the published package instead of the Git repository
