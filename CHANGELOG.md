@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Testing
 - **Concurrent `revision` test** — two processes run `revision` on one project with the same drafts and head; the lock serializes them, exactly one creates the revision and the other fails closed with `SchemaError`, leaving one new file, no `.tmp` and a loadable chain (#32)
 - **Concurrent `upgrade`/`downgrade` test** — one process runs `upgrade head` while another runs `downgrade -1` on the same environment; either serial order is accepted, only a `StorageError` is tolerated, and the ledger is a prefix of history with `prompts` equal to its replay (#31)
+- **`plan --target base` on an empty project** — a project with no revisions returns `direction: none`, a null `target` and no steps (#105)
 
 ### Documentation
 - **Migration target help** — explain `upgrade` and `downgrade` targets and defaults (#97)

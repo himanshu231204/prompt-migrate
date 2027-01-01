@@ -1,4 +1,6 @@
 """`plan`: read-only preview of upgrade/downgrade. Never writes; same errors as the commands it previews."""
+import json
+
 import pytest
 
 from pmtest import CFG, create, manifest, pm_dir, run_cli, snapshot, write_revision
@@ -58,6 +60,14 @@ def test_plan_nothing_to_do_at_base(two, capsys):
 
 def test_plan_with_no_revisions(project, capsys):
     assert run_cli(capsys, project, "plan") == (0, "dev: nothing to do (at base)\n", "")
+
+
+def test_plan_target_base_from_empty_project(project, capsys):
+    code, out, err = run_cli(capsys, project, "--output", "json", "plan", "--target", "base")
+    assert (code, err) == (0, "")
+    doc = json.loads(out)
+    assert (doc["ok"], doc["command"], doc["env"]) == (True, "plan", "dev")
+    assert doc["data"] == {"direction": "none", "start": None, "target": None, "steps": []}
 
 
 @pytest.mark.parametrize("legacy", [False, True])
