@@ -86,6 +86,16 @@ def test_unknown_target_is_1(project, capsys):
     assert run(capsys, project, "upgrade", "ffffffffffff")[0] == 1
 
 
+def test_upgrade_to_already_applied_target_is_noop(project, capsys):
+    applied_project(project, capsys)
+    rid = json.loads(run(capsys, project, "--output", "json", "current", "--env", "dev")[1])["data"]["revision"]
+    assert run(capsys, project, "upgrade", rid, "--env", "dev") == (
+        0, "dev: applied 0 revision(s): (already current)\n", "")
+    code, out, err = run(capsys, project, "--output", "json", "upgrade", rid, "--env", "dev")
+    assert (code, err) == (0, "")
+    assert json.loads(out)["data"] == {"direction": "up", "target": rid, "revisions": []}
+
+
 def test_pending_revisions_under_require_head_is_1(project, capsys):
     run(capsys, project, "revision", "-m", "initial")
     assert run(capsys, project, "check", "--require-head")[0] == 1
